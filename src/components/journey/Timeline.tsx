@@ -1,0 +1,40 @@
+import { Reveal } from "./Reveal";
+import { journey } from "@/content/journey";
+
+export function Timeline() {
+  return (
+    <section className="relative mx-auto max-w-2xl px-6 py-20 sm:py-28">
+      <Reveal>
+        <h2 className="text-3xl sm:text-4xl">{journey.journeyTitle}</h2>
+      </Reveal>
+
+      <ol className="relative mt-12 space-y-8 pl-9 sm:pl-12">
+        <span
+          aria-hidden
+          className="absolute left-[9px] top-2 bottom-2 w-px bg-gradient-to-b from-transparent via-rose to-transparent shadow-[var(--shadow-glow)] sm:left-3"
+        />
+        {journey.timeline.map((item, i) => (
+          <Reveal as="li" key={item.label} delay={i * 90} className="relative">
+            <span
+              aria-hidden
+              className="absolute -left-9 top-3 grid h-[18px] w-[18px] place-items-center sm:-left-12"
+            >
+              <span
+                className="h-2.5 w-2.5 rotate-45 rounded-[2px] bg-rose"
+                style={{ animation: `pulse-soft ${3 + i * 0.4}s ease-in-out infinite` }}
+              />
+            </span>
+            <article className="card-soft press rounded-2xl px-5 py-4 sm:px-6 sm:py-5">
+              <h3 className="text-pretty text-xl leading-snug text-burgundy sm:text-2xl">
+                {item.label}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {item.note}
+              </p>
+            </article>
+          </Reveal>
+        ))}
+      </ol>
+    </section>
+  );
+}
