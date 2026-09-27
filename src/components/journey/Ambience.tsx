@@ -14,6 +14,10 @@ function seeded(count: number, seed: number) {
 export function Ambience({ hearts = 9, sparks = 16 }: { hearts?: number; sparks?: number }) {
   const heartList = useMemo(() => seeded(hearts, 12.9898), [hearts]);
   const sparkList = useMemo(() => seeded(sparks, 78.233), [sparks]);
+  // Client-only: float-precision inline styles would mismatch during hydration.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return null;
 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
