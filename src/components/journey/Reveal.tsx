@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type RevealProps = {
-  children: ReactNode;
+  children?: ReactNode;
   delay?: number;
   variant?: "rise" | "soft";
   className?: string;
