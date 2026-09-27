@@ -22,6 +22,11 @@ export function Confetti({ pieces = 28, sparks = 10 }: { pieces?: number; sparks
     [sparks],
   );
 
+  // Client-only: float-precision inline styles would mismatch during hydration.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return null;
+
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       {list.map((p, i) => (
