@@ -1,10 +1,14 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Ambience } from "./Ambience";
 import { journey } from "@/content/journey";
 import { cn } from "@/lib/utils";
 
-export function Proposal({ onYes, onMaybe }: { onYes: () => void; onMaybe: () => void }) {
+export function Proposal({ onYes }: { onYes: () => void }) {
   const [step, setStep] = useState(0);
+  const [dodges, setDodges] = useState(0);
+  const [maybeOffset, setMaybeOffset] = useState({ x: 0, y: 0 });
+  const [maybeVisible, setMaybeVisible] = useState(true);
+  const [reduceMotion, setReduceMotion] = useState(false);
 
   useEffect(() => {
     const timers = [
@@ -14,6 +18,39 @@ export function Proposal({ onYes, onMaybe }: { onYes: () => void; onMaybe: () =>
     ];
     return () => timers.forEach((t) => window.clearTimeout(t));
   }, []);
+
+  useEffect(() => {
+    setReduceMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  const dodgeMaybe = useCallback(() => {
+    setDodges((count) => {
+      const next = count + 1;
+      if (next >= journey.maybeVanishAfter) {
+        setMaybeVisible(false);
+      }
+      return next;
+    });
+
+    if (reduceMotion) return;
+
+    const spread = 48 + Math.min(dodges, 8) * 14;
+    const angle = Math.random() * Math.PI * 2;
+    setMaybeOffset({
+      x: Math.cos(angle) * spread,
+      y: Math.sin(angle) * spread,
+    });
+  }, [dodges, reduceMotion]);
+
+  const hintIndex = Math.min(dodges, journey.maybeDodgeHints.length - 1);
+  const dodgeHint =
+    dodges > 0 && maybeVisible
+      ? journey.maybeDodgeHints[hintIndex]
+      : !maybeVisible
+        ? journey.maybeVanishHint
+        : null;
+
+  const yesScale = 1 + Math.min(dodges, 12) * 0.035;
 
   return (
     <section className="grain surface-dawn relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 py-14 text-center">
@@ -52,24 +89,50 @@ export function Proposal({ onYes, onMaybe }: { onYes: () => void; onMaybe: () =>
 
         <div
           className={cn(
-            "mt-3 flex w-full flex-col items-stretch gap-3 transition-all duration-700 sm:flex-row sm:justify-center",
+            "mt-3 flex w-full flex-col items-center gap-3 transition-all duration-700",
             step >= 3 ? "opacity-100" : "pointer-events-none opacity-0",
           )}
         >
-          <button
-            type="button"
-            onClick={onYes}
-            className="press rounded-full bg-primary px-8 py-4 text-sm font-semibold tracking-wide text-primary-foreground shadow-[var(--shadow-soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          <div className="relative flex min-h-[8rem] w-full flex-col items-center justify-center gap-4 overflow-visible sm:min-h-[4.5rem] sm:flex-row sm:gap-3">
+            <button
+              type="button"
+              onClick={onYes}
+              style={{ transform: `scale(${yesScale})` }}
+              className="press relative z-20 rounded-full bg-primary px-8 py-4 text-sm font-semibold tracking-wide text-primary-foreground shadow-[var(--shadow-soft)] transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              {journey.yesLabel}
+            </button>
+
+            {maybeVisible && (
+              <button
+                type="button"
+                aria-label={journey.maybeLabel}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === "mouse") dodgeMaybe();
+                }}
+                onFocus={dodgeMaybe}
+                onClick={(e) => {
+                  e.preventDefault();
+                  dodgeMaybe();
+                }}
+                style={{
+                  transform: `translate(${maybeOffset.x}px, ${maybeOffset.y}px)`,
+                }}
+                className="press relative z-10 rounded-full border border-border bg-card px-8 py-4 text-sm font-medium tracking-wide text-burgundy transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {journey.maybeLabel}
+              </button>
+            )}
+          </div>
+
+          <p
+            className={cn(
+              "min-h-[1.25rem] text-sm text-muted-foreground transition-opacity duration-500",
+              dodgeHint ? "opacity-100" : "opacity-0",
+            )}
           >
-            {journey.yesLabel}
-          </button>
-          <button
-            type="button"
-            onClick={onMaybe}
-            className="press rounded-full border border-border bg-card px-8 py-4 text-sm font-medium tracking-wide text-burgundy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            {journey.maybeLabel}
-          </button>
+            {dodgeHint}
+          </p>
         </div>
       </div>
     </section>

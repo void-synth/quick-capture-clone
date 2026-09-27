@@ -8,7 +8,6 @@ import { LoveNote } from "@/components/journey/LoveNote";
 import { Playful } from "@/components/journey/Playful";
 import { Proposal } from "@/components/journey/Proposal";
 import { Celebration } from "@/components/journey/Celebration";
-import { MaybeScreen } from "@/components/journey/MaybeScreen";
 import { MusicToggle } from "@/components/journey/MusicToggle";
 import { journey } from "@/content/journey";
 
@@ -34,7 +33,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-type Stage = "opening" | "story" | "proposal" | "yes" | "maybe";
+type Stage = "opening" | "story" | "proposal" | "yes";
 
 function Index() {
   const [stage, setStage] = useState<Stage>("opening");
@@ -67,13 +66,9 @@ function Index() {
         </div>
       )}
 
-      {stage === "proposal" && (
-        <Proposal onYes={() => go("yes")} onMaybe={() => go("maybe")} />
-      )}
+      {stage === "proposal" && <Proposal onYes={() => go("yes")} />}
 
       {stage === "yes" && <Celebration onReplay={() => go("opening")} />}
-
-      {stage === "maybe" && <MaybeScreen onBack={() => go("proposal")} />}
     </main>
   );
 }

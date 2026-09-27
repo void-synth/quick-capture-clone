@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system: warm cream + blush rose, muted burgundy ink.
+ * Design system: soft cream + sky wash, deep sapphire ink (for her blue).
  * All colors use oklch. Never hardcode colors in components.
  */
 
@@ -54,31 +54,31 @@
 :root {
   --radius: 0.75rem;
 
-  --cream: oklch(0.975 0.014 76.5);
-  --blush: oklch(0.935 0.033 12);
-  --rose: oklch(0.79 0.09 8);
-  --burgundy: oklch(0.42 0.11 12);
-  --ink: oklch(0.3 0.035 20);
-  --paper: oklch(0.985 0.012 82);
+  --cream: oklch(0.978 0.012 250);
+  --blush: oklch(0.94 0.038 252);
+  --rose: oklch(0.74 0.11 248);
+  --burgundy: oklch(0.4 0.13 262);
+  --ink: oklch(0.28 0.045 262);
+  --paper: oklch(0.987 0.014 252);
 
   --background: var(--cream);
   --foreground: var(--ink);
-  --card: oklch(1 0.004 80 / 72%);
+  --card: oklch(1 0.012 252 / 72%);
   --card-foreground: var(--ink);
   --popover: var(--paper);
   --popover-foreground: var(--ink);
   --primary: var(--burgundy);
-  --primary-foreground: oklch(0.99 0.008 80);
+  --primary-foreground: oklch(0.99 0.01 252);
   --secondary: var(--blush);
   --secondary-foreground: var(--burgundy);
-  --muted: oklch(0.955 0.016 40);
-  --muted-foreground: oklch(0.52 0.04 20);
+  --muted: oklch(0.955 0.022 252);
+  --muted-foreground: oklch(0.5 0.05 262);
   --accent: var(--rose);
-  --accent-foreground: oklch(0.99 0.008 80);
+  --accent-foreground: oklch(0.99 0.01 252);
   --destructive: oklch(0.56 0.18 25);
-  --destructive-foreground: oklch(0.99 0.008 80);
-  --border: oklch(0.89 0.025 25);
-  --input: oklch(0.89 0.025 25);
+  --destructive-foreground: oklch(0.99 0.01 252);
+  --border: oklch(0.88 0.035 252);
+  --input: oklch(0.88 0.035 252);
   --ring: var(--rose);
 
   --gradient-dawn: radial-gradient(
@@ -260,6 +260,24 @@
   }
   &:active {
     transform: translateY(0) scale(0.98);
+  }
+}
+
+#lovable-badge,
+a#lovable-badge,
+[data-lovable-badge],
+.lovable-badge {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+@media print {
+  #lovable-badge,
+  a#lovable-badge,
+  [data-lovable-badge],
+  .lovable-badge {
+    display: none !important;
+    visibility: hidden !important;
   }
 }
 
