@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Heart } from "lucide-react";
 
 /** Heart confetti + gentle firework sparks for the celebration screen. */
