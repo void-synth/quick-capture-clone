@@ -1,24 +1,79 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Opening } from "@/components/journey/Opening";
+import { StoryIntro } from "@/components/journey/StoryIntro";
+import { Timeline } from "@/components/journey/Timeline";
+import { LittleThings } from "@/components/journey/LittleThings";
+import { LoveNote } from "@/components/journey/LoveNote";
+import { Playful } from "@/components/journey/Playful";
+import { Proposal } from "@/components/journey/Proposal";
+import { Celebration } from "@/components/journey/Celebration";
+import { MaybeScreen } from "@/components/journey/MaybeScreen";
+import { MusicToggle } from "@/components/journey/MusicToggle";
+import { journey } from "@/content/journey";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: `For ${journey.name} \u2014 a little journey` },
+      {
+        name: "description",
+        content:
+          "A small handmade journey: a few memories, a letter, and one very important question.",
+      },
+      { property: "og:title", content: `For ${journey.name} \u2014 a little journey` },
+      {
+        property: "og:description",
+        content:
+          "A small handmade journey: a few memories, a letter, and one very important question.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+type Stage = "opening" | "story" | "proposal" | "yes" | "maybe";
+
 function Index() {
+  const [stage, setStage] = useState<Stage>("opening");
+  const storyRef = useRef<HTMLDivElement | null>(null);
+
+  const go = useCallback((next: Stage) => {
+    setStage(next);
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, []);
+
+  useEffect(() => {
+    if (stage === "story" && storyRef.current) {
+      storyRef.current.scrollIntoView({ block: "start" });
+    }
+  }, [stage]);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="relative min-h-[100svh] overflow-x-hidden">
+      <MusicToggle src={journey.musicSrc} />
+
+      {stage === "opening" && <Opening onBegin={() => go("story")} />}
+
+      {stage === "story" && (
+        <div ref={storyRef}>
+          <StoryIntro />
+          <Timeline />
+          <LittleThings />
+          <LoveNote />
+          <Playful onAsk={() => go("proposal")} />
+        </div>
+      )}
+
+      {stage === "proposal" && (
+        <Proposal onYes={() => go("yes")} onMaybe={() => go("maybe")} />
+      )}
+
+      {stage === "yes" && <Celebration onReplay={() => go("opening")} />}
+
+      {stage === "maybe" && <MaybeScreen onBack={() => go("proposal")} />}
+    </main>
   );
 }
