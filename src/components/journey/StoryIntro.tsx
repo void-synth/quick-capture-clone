@@ -4,7 +4,7 @@ import { journey } from "@/content/journey";
 
 export function StoryIntro() {
   return (
-    <section className="surface-dawn relative mx-auto flex min-h-[80svh] max-w-2xl flex-col justify-center px-6 py-24">
+    <section className="surface-dawn relative mx-auto flex min-h-[80svh] max-w-2xl flex-col justify-center px-5 py-20 sm:px-6 sm:py-24">
       <Reveal>
         <h2 className="text-balance font-display text-4xl italic leading-tight text-burgundy sm:text-6xl">
           {journey.introHeading}

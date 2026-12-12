@@ -16,7 +16,7 @@ export function Opening({ onBegin }: { onBegin: () => void }) {
           <Flourish />
         </Reveal>
         <Reveal delay={280}>
-          <h1 className="text-balance font-display text-5xl italic leading-[1.05] text-burgundy sm:text-7xl">
+          <h1 className="text-balance font-display text-4xl italic leading-[1.05] text-burgundy min-[360px]:text-5xl sm:text-7xl">
             {journey.heroTitle}
           </h1>
         </Reveal>

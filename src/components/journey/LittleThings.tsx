@@ -8,16 +8,16 @@ export function LittleThings() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section className="surface-dusk relative py-20 sm:py-28">
-      <div className="mx-auto max-w-3xl px-6">
-        <Reveal className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
+    <section className="surface-dusk relative py-16 sm:py-28">
+      <div className="mx-auto max-w-3xl px-5 sm:px-6">
+        <Reveal className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:gap-4">
           <h2 className="text-3xl sm:text-4xl">{journey.thingsTitle}</h2>
-          <span className="shrink-0 text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground">
+          <span className="shrink-0 text-[0.65rem] uppercase tracking-[0.24em] text-muted-foreground sm:tracking-[0.3em]">
             {journey.thingsHint}
           </span>
         </Reveal>
 
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+        <ul className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4">
           {journey.things.map((thing, i) => {
             const isOpen = open === i;
             return (
@@ -31,7 +31,7 @@ export function LittleThings() {
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
-                  className="press card-soft w-full rounded-3xl px-6 py-6 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  className="press card-soft w-full rounded-2xl px-5 py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-6 sm:py-6"
                 >
                   <Heart
                     aria-hidden

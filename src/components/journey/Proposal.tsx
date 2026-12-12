@@ -54,12 +54,12 @@ export function Proposal({ onYes }: { onYes: () => void }) {
   const yesScale = 1 + Math.min(dodges, 12) * 0.035;
 
   return (
-    <section className="grain vignette surface-dawn relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 py-14 text-center">
+    <section className="grain vignette surface-dawn relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 py-10 text-center sm:px-6 sm:py-14">
       <span aria-hidden className="moon-glow" />
       <Ambience hearts={12} sparks={16} />
-      <div className="letter-sheet relative z-10 flex w-full max-w-md flex-col items-center gap-5 rounded-[2rem] px-6 py-10 sm:px-10">
+      <div className="letter-sheet relative z-10 flex w-full max-w-md flex-col items-center gap-4 rounded-2xl px-5 py-8 sm:gap-5 sm:rounded-[2rem] sm:px-10 sm:py-10">
         <Flourish />
-        <h2 className="reveal-soft font-hand text-5xl leading-tight text-burgundy sm:text-6xl">
+        <h2 className="reveal-soft font-hand text-4xl leading-tight text-burgundy min-[360px]:text-5xl sm:text-6xl">
           {journey.proposalName}
         </h2>
 
@@ -101,7 +101,7 @@ export function Proposal({ onYes }: { onYes: () => void }) {
               type="button"
               onClick={onYes}
               style={{ transform: `scale(${yesScale})` }}
-              className="press relative z-20 rounded-full bg-primary px-8 py-4 text-sm font-semibold tracking-wide text-primary-foreground shadow-[var(--shadow-glow)] transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="press relative z-20 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold tracking-wide text-primary-foreground shadow-[var(--shadow-glow)] transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-8 sm:py-4"
             >
               {journey.yesLabel}
             </button>
@@ -121,7 +121,7 @@ export function Proposal({ onYes }: { onYes: () => void }) {
                 style={{
                   transform: `translate(${maybeOffset.x}px, ${maybeOffset.y}px)`,
                 }}
-                className="press relative z-10 rounded-full border border-border bg-card px-8 py-4 text-sm font-medium tracking-wide text-burgundy transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="press relative z-10 rounded-full border border-border bg-card px-6 py-3.5 text-sm font-medium tracking-wide text-burgundy transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-8 sm:py-4"
               >
                 {journey.maybeLabel}
               </button>

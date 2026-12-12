@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system: soft cream + sky wash, deep sapphire ink (for her blue).
+ * Design system: airy sky blue, soft rose accents, and deep sapphire ink.
  * All colors use oklch. Never hardcode colors in components.
  */
 
@@ -55,8 +55,8 @@
   --radius: 0.75rem;
 
   --cream: oklch(0.978 0.012 250);
-  --blush: oklch(0.94 0.038 252);
-  --rose: oklch(0.74 0.11 248);
+  --blush: oklch(0.94 0.038 350);
+  --rose: oklch(0.72 0.12 4);
   --burgundy: oklch(0.4 0.13 262);
   --ink: oklch(0.28 0.045 262);
   --paper: oklch(0.987 0.014 252);
@@ -133,7 +133,7 @@
   h3 {
     font-family: var(--font-display);
     font-weight: 400;
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
   }
 }
 
