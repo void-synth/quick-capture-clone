@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Heart } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { journey } from "@/content/journey";
 import { cn } from "@/lib/utils";
@@ -32,7 +33,15 @@ export function LittleThings() {
                   aria-expanded={isOpen}
                   className="press card-soft w-full rounded-3xl px-6 py-6 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
-                  <p className="font-display text-xl leading-snug text-burgundy sm:text-2xl">
+                  <Heart
+                    aria-hidden
+                    className={cn(
+                      "mb-3 h-4 w-4 text-rose transition-all duration-500",
+                      isOpen ? "fill-rose/60" : "fill-transparent",
+                    )}
+                    strokeWidth={1.4}
+                  />
+                  <p className="font-display text-xl italic leading-snug text-burgundy sm:text-2xl">
                     {thing.front}
                   </p>
                   <p

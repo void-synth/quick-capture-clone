@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Ambience } from "./Ambience";
+import { Flourish } from "./Flourish";
 import { journey } from "@/content/journey";
 import { cn } from "@/lib/utils";
 
@@ -53,10 +54,12 @@ export function Proposal({ onYes }: { onYes: () => void }) {
   const yesScale = 1 + Math.min(dodges, 12) * 0.035;
 
   return (
-    <section className="grain surface-dawn relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 py-14 text-center">
-      <Ambience hearts={7} sparks={12} />
-      <div className="relative z-10 flex w-full max-w-md flex-col items-center gap-5">
-        <h2 className="reveal-soft font-display text-4xl leading-tight sm:text-5xl">
+    <section className="grain vignette surface-dawn relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 py-14 text-center">
+      <span aria-hidden className="moon-glow" />
+      <Ambience hearts={12} sparks={16} />
+      <div className="letter-sheet relative z-10 flex w-full max-w-md flex-col items-center gap-5 rounded-[2rem] px-6 py-10 sm:px-10">
+        <Flourish />
+        <h2 className="reveal-soft font-hand text-5xl leading-tight text-burgundy sm:text-6xl">
           {journey.proposalName}
         </h2>
 
@@ -71,7 +74,7 @@ export function Proposal({ onYes }: { onYes: () => void }) {
 
         <p
           className={cn(
-            "font-display text-2xl leading-snug text-burgundy transition-all duration-700 sm:text-3xl",
+            "font-display text-2xl italic leading-snug text-burgundy transition-all duration-700 sm:text-3xl",
             step >= 2 ? "opacity-100 blur-0" : "translate-y-2 opacity-0 blur-sm",
           )}
         >
@@ -98,7 +101,7 @@ export function Proposal({ onYes }: { onYes: () => void }) {
               type="button"
               onClick={onYes}
               style={{ transform: `scale(${yesScale})` }}
-              className="press relative z-20 rounded-full bg-primary px-8 py-4 text-sm font-semibold tracking-wide text-primary-foreground shadow-[var(--shadow-soft)] transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="press relative z-20 rounded-full bg-primary px-8 py-4 text-sm font-semibold tracking-wide text-primary-foreground shadow-[var(--shadow-glow)] transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {journey.yesLabel}
             </button>

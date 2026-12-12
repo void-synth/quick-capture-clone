@@ -39,8 +39,8 @@ export function Ambience({ hearts = 9, sparks = 16 }: { hearts?: number; sparks?
       {heartList.map((h, i) => (
         <Heart
           key={`h-${i}`}
-          className={cn("absolute text-rose/45")}
-          strokeWidth={1.25}
+          className={cn("absolute fill-rose/25 text-rose/55")}
+          strokeWidth={1.15}
           style={{
             left: `${6 + h.b * 88}%`,
             bottom: "-8vh",

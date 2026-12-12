@@ -1,3 +1,4 @@
+import { Heart } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { journey } from "@/content/journey";
 
@@ -17,10 +18,11 @@ export function Timeline() {
           <Reveal as="li" key={item.label} delay={i * 90} className="relative">
             <span
               aria-hidden
-              className="absolute -left-9 top-3 grid h-[18px] w-[18px] place-items-center sm:-left-12"
+              className="absolute -left-9 top-3.5 grid h-[18px] w-[18px] place-items-center sm:-left-12"
             >
-              <span
-                className="h-2.5 w-2.5 rotate-45 rounded-[2px] bg-rose"
+              <Heart
+                className="h-3.5 w-3.5 fill-rose/70 text-rose"
+                strokeWidth={1.25}
                 style={{ animation: `pulse-soft ${3 + i * 0.4}s ease-in-out infinite` }}
               />
             </span>

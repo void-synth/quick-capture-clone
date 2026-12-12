@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Confetti } from "./Confetti";
+import { Flourish } from "./Flourish";
 import { journey } from "@/content/journey";
 import { cn } from "@/lib/utils";
 
@@ -19,10 +20,12 @@ export function Celebration({ onReplay }: { onReplay: () => void }) {
   }, []);
 
   return (
-    <section className="grain surface-dusk relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 py-14 text-center">
+    <section className="grain vignette surface-dusk relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 py-14 text-center">
+      <span aria-hidden className="moon-glow" />
       <Confetti />
       <div className="relative z-10 flex max-w-md flex-col items-center gap-5">
-        <h2 className="reveal-soft text-balance font-display text-3xl leading-tight sm:text-5xl">
+        <Flourish />
+        <h2 className="reveal-soft text-balance font-display text-4xl italic leading-tight text-burgundy sm:text-6xl">
           {journey.yesTitle}
         </h2>
         <p
@@ -35,7 +38,7 @@ export function Celebration({ onReplay }: { onReplay: () => void }) {
         </p>
         <p
           className={cn(
-            "font-display text-2xl leading-snug text-burgundy transition-all duration-700 sm:text-3xl",
+            "font-hand text-4xl leading-snug text-burgundy transition-all duration-700 sm:text-5xl",
             step >= 2 ? "opacity-100 blur-0" : "translate-y-2 opacity-0 blur-sm",
           )}
         >

@@ -82,23 +82,33 @@
   --ring: var(--rose);
 
   --gradient-dawn: radial-gradient(
-      120% 90% at 50% 0%,
-      color-mix(in oklab, var(--blush) 78%, transparent) 0%,
-      transparent 60%
+      42% 32% at 50% 18%,
+      color-mix(in oklab, var(--rose) 34%, transparent) 0%,
+      transparent 72%
     ),
-    linear-gradient(170deg, var(--cream) 0%, color-mix(in oklab, var(--blush) 45%, var(--cream)) 100%);
+    radial-gradient(
+      120% 90% at 50% -10%,
+      color-mix(in oklab, var(--blush) 88%, transparent) 0%,
+      transparent 62%
+    ),
+    linear-gradient(175deg, var(--cream) 0%, color-mix(in oklab, var(--blush) 55%, var(--cream)) 100%);
   --gradient-dusk: radial-gradient(
+      70% 46% at 50% 0%,
+      color-mix(in oklab, var(--rose) 22%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
       100% 70% at 50% 110%,
-      color-mix(in oklab, var(--rose) 45%, transparent) 0%,
+      color-mix(in oklab, var(--rose) 48%, transparent) 0%,
       transparent 65%
     ),
-    linear-gradient(200deg, var(--cream) 0%, color-mix(in oklab, var(--blush) 60%, var(--cream)) 100%);
+    linear-gradient(200deg, var(--cream) 0%, color-mix(in oklab, var(--blush) 68%, var(--cream)) 100%);
   --shadow-soft: 0 1px 2px color-mix(in oklab, var(--burgundy) 8%, transparent),
-    0 18px 40px -22px color-mix(in oklab, var(--burgundy) 30%, transparent);
-  --shadow-lift: 0 2px 4px color-mix(in oklab, var(--burgundy) 10%, transparent),
-    0 34px 70px -30px color-mix(in oklab, var(--burgundy) 38%, transparent);
-  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--rose) 32%, transparent),
-    0 0 34px -6px color-mix(in oklab, var(--rose) 45%, transparent);
+    0 18px 40px -22px color-mix(in oklab, var(--burgundy) 28%, transparent);
+  --shadow-lift: 0 2px 4px color-mix(in oklab, var(--burgundy) 8%, transparent),
+    0 28px 60px -28px color-mix(in oklab, var(--burgundy) 36%, transparent);
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--rose) 36%, transparent),
+    0 0 42px -4px color-mix(in oklab, var(--rose) 55%, transparent);
 }
 
 @layer base {
@@ -210,6 +220,18 @@
   }
 }
 
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate(-50%, -46%) scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
 @utility surface-dawn {
   background-image: var(--gradient-dawn);
 }
@@ -233,9 +255,55 @@
 
 @utility card-soft {
   background-color: var(--color-card);
-  border: 1px solid color-mix(in oklab, var(--rose) 22%, transparent);
+  border: 1px solid color-mix(in oklab, var(--rose) 28%, transparent);
   box-shadow: var(--shadow-soft);
   backdrop-filter: blur(10px);
+}
+
+@utility moon-glow {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  z-index: 0;
+  width: min(34rem, 92vw);
+  height: min(34rem, 92vw);
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--rose) 38%, transparent) 0%,
+    color-mix(in oklab, var(--blush) 20%, transparent) 42%,
+    transparent 70%
+  );
+  filter: blur(6px);
+  animation: breathe 7s ease-in-out infinite;
+}
+
+@utility vignette {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at center,
+      transparent 42%,
+      color-mix(in oklab, var(--burgundy) 14%, transparent) 100%
+    );
+  }
+}
+
+@utility letter-sheet {
+  background:
+    radial-gradient(
+      80% 40% at 50% 0%,
+      color-mix(in oklab, var(--blush) 55%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(180deg, var(--paper), color-mix(in oklab, var(--blush) 28%, var(--paper)));
+  border: 1px solid color-mix(in oklab, var(--rose) 32%, transparent);
+  box-shadow: var(--shadow-lift), var(--shadow-glow);
 }
 
 @utility reveal-hidden {
