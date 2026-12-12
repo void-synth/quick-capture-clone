@@ -1,7 +1,7 @@
 export const journey = {
-  name: "Faustina",
+  name: "Tife",
   proposal: "Will you be my girlfriend?",
-  heroTitle: "Hey, Faustina. \u2764\ufe0f",
+  heroTitle: "Hey, Tife. \u2764\ufe0f",
   heroSub: "I made something for you.",
   heroTagline: ["Not just a website.", "A little journey."],
   heroCta: "Begin the journey \u2192",
@@ -61,7 +61,7 @@ export const journey = {
     },
   ],
 
-  letterHeading: "For Faustina,",
+  letterHeading: "For Tife,",
   letterLines: [
     "Maybe love isn't always about knowing exactly where you're going. Maybe sometimes, it's simply about finding someone you genuinely want beside you while you figure it out.",
     "And somehow, along this journey, you became that person for me.",
@@ -73,7 +73,7 @@ export const journey = {
   playfulSub: "I have one very important question.",
   playfulCta: "Ask me \u2192",
 
-  proposalName: "Faustina \u2764\ufe0f",
+  proposalName: "Tife \u2764\ufe0f",
   proposalLead: "We've already come this far...",
   proposalQuestion: "Will you take the next step with me?",
   yesLabel: "YES \u2764\ufe0f",
@@ -91,7 +91,7 @@ export const journey = {
 
   yesTitle: "WAIT... SHE SAID YES?! \ud83d\ude2d\u2764\ufe0f",
   yesSub: "I think this is officially the beginning of something beautiful.",
-  finalMessage: "Welcome to the next chapter, Faustina.",
+  finalMessage: "Welcome to the next chapter, Tife.",
   replayLabel: "Replay our journey \u2197",
 
   /** Drop an ambient track at this path (e.g. public/audio/ambient.mp3) to enable music. */
